@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  nanocraw:
+    build: .
+    container_name: nanocraw
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./output:/app/output
+    environment:
+      - CRAWL_URL=${CRAWL_URL:-https://example.com}
+      - MAX_DEPTH=${MAX_DEPTH:-2}
+      - MAX_PAGES=${MAX_PAGES:-50}
+    restart: unless-stopped
